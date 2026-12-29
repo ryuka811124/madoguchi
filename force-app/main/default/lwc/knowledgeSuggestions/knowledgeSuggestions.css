@@ -1,0 +1,38 @@
+.kn-item {
+    padding: 0.625rem 0;
+    border-bottom: 1px solid #f3f3f3;
+}
+.kn-title {
+    font-weight: 700;
+    color: #0b5cab;
+}
+.kn-summary {
+    margin-top: 0.25rem;
+}
+.kn-answer {
+    white-space: pre-wrap;
+    background: #f8f8f8;
+    border-radius: 0.25rem;
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+}
+.kn-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+}
+.kn-actions .slds-button + .slds-button {
+    margin-left: 0;
+}
+.kn-attached {
+    margin: 0 0.25rem;
+    background: #e3f3e6;
+    color: #194e31;
+}
+.kn-toggle {
+    margin-left: auto;
+}

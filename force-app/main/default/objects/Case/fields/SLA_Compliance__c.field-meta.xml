@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SLA_Compliance__c</fullName>
+    <description>完了したケースは 100（達成）か 0（超過）</description>
+    <formula>IF(ISPICKVAL(SLA_Status__c, "Violated"), 0, 100)</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <label>SLA 達成率</label>
+    <precision>3</precision>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+</CustomField>

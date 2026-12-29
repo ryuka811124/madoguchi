@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customSettingsType>Hierarchy</customSettingsType>
+    <description>任意の AI 分類（Claude API）。既定は無効</description>
+    <enableFeeds>false</enableFeeds>
+    <label>AI 分類の設定</label>
+    <visibility>Protected</visibility>
+</CustomObject>

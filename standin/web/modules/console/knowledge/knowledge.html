@@ -1,0 +1,37 @@
+<template>
+    <div class="pg-pad">
+        <template lwc:if={isArticle}>
+            <template lwc:if={article}>
+                <article class="slds-card kn-article">
+                    <div class="slds-card__body slds-card__body_inner">
+                        <p class="db-kicker">ナレッジ・{article.category}</p>
+                        <h1 class="rp-title">{article.title}</h1>
+                        <p class="slds-text-color_weak slds-m-vertical_small">{article.summary}</p>
+                        <div class="kn-body lwc-manual-render" lwc:dom="manual"></div>
+                        <p class="slds-text-body_small slds-text-color_weak slds-m-top_medium">ケースへの添付: {article.attachedTo} 件</p>
+                    </div>
+                </article>
+            </template>
+        </template>
+        <template lwc:else>
+            <div class="lv-head">
+                <span class="slds-icon_container slds-icon-standard-knowledge">
+                    <svg class="slds-icon slds-icon_small" aria-hidden="true"><use xlink:href="/_slds/icons/standard-sprite/svg/symbols.svg#knowledge"></use></svg>
+                </span>
+                <div class="lv-head__title"><p class="db-kicker">ナレッジ</p><h1 class="pg-title">公開中の記事</h1></div>
+                <div class="lv-head__actions">
+                    <input type="search" class="slds-input kn-search" placeholder="記事を検索" value={q} oninput={handleSearch} />
+                </div>
+            </div>
+            <ul class="kn-list">
+                <template for:each={items} for:item="a">
+                    <li key={a.id} class="kn-row">
+                        <a href={a.href} class="kn-row__title">{a.title}</a>
+                        <p class="slds-text-body_small slds-text-color_weak">{a.categoryLabel}</p>
+                        <p class="slds-text-body_small">{a.summary}</p>
+                    </li>
+                </template>
+            </ul>
+        </template>
+    </div>
+</template>

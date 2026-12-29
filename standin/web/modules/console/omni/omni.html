@@ -1,0 +1,39 @@
+<template>
+    <div class={rootClass}>
+        <template lwc:if={loaded}>
+            <div class="om-statuses" role="group" aria-label="状態">
+                <template for:each={statuses} for:item="s">
+                    <button key={s.developerName} class={s.className} aria-pressed={s.pressed} data-status={s.developerName} onclick={setStatus} disabled={busy}>
+                        <span class="om-dot"></span>{s.label}
+                    </button>
+                </template>
+            </div>
+            <div class="om-load">
+                <span class="slds-text-body_small slds-text-color_weak">担当中</span>
+                <span class="om-load__bar"><span class="om-load__value" style={workloadStyle}></span></span>
+                <span class="om-load__text" data-id="workload">{workloadText}</span>
+            </div>
+            <p class="om-heading">自分の対応中のケース</p>
+            <template lwc:if={hasWork}>
+                <ul class="hm-list" data-id="my-work">
+                    <template for:each={work} for:item="c">
+                        <li key={c.id} class="hm-row">
+                            <a href={c.href} class="hm-row__link">
+                                <span class="hm-row__top">
+                                    <span class="hm-row__number">{c.caseNumber}</span>
+                                    <span class={c.priorityClass}>{c.priorityLabel}</span>
+                                    <span class={c.slaClass}>{c.slaLabel}</span>
+                                    <span class="hm-row__age">{c.age}</span>
+                                </span>
+                                <span class="hm-row__subject">{c.subject}</span>
+                            </a>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+            <template lwc:else>
+                <p class="slds-text-color_weak slds-p-around_small">対応中のケースはありません</p>
+            </template>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,90 @@
+body.site {
+    background: #f4f6f9;
+    font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+    font-size: 15px;
+}
+.site {
+    max-width: 40rem;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+}
+.site-head {
+    background: #0b827c;
+    color: #fff;
+    padding: 0.875rem 1rem;
+}
+.site-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: #fff;
+}
+.site-brand:hover,
+.site-brand:focus {
+    color: #fff;
+    text-decoration: none;
+}
+.site-brand__mark {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem;
+    background: #fff;
+    color: #0b827c;
+    font-weight: 800;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.site-brand__name {
+    display: block;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+}
+.site-brand__sub {
+    display: block;
+    font-size: 0.75rem;
+    opacity: 0.9;
+}
+.st-nav {
+    display: flex;
+    border-bottom: 1px solid #e5e5e5;
+}
+.st-nav__link {
+    flex: 1;
+    text-align: center;
+    padding: 0.75rem 0;
+    color: #444;
+    font-weight: 700;
+}
+.st-nav__link:hover {
+    text-decoration: none;
+}
+.st-nav__link_on {
+    color: #0b827c;
+    box-shadow: inset 0 -3px 0 #0b827c;
+}
+.site-main {
+    flex: 1;
+    padding: 1.25rem 1rem 2rem;
+}
+.site-title {
+    font-size: 1.375rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+.site-lead {
+    color: #5c5c5c;
+    margin-bottom: 1.25rem;
+}
+.site-foot {
+    font-size: 0.75rem;
+    color: #747474;
+    text-align: center;
+    padding: 1rem;
+    border-top: 1px solid #e5e5e5;
+}

@@ -1,0 +1,33 @@
+<template>
+    <template lwc:if={error}>
+        <p class="slds-text-color_error" data-id="error">{error}</p>
+    </template>
+    <template lwc:if={survey}>
+        <template lwc:if={survey.answered}>
+            <div class="sv-thanks" data-id="thanks">
+                <svg class="slds-icon slds-icon_large slds-icon-text-success" aria-hidden="true">
+                    <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#like"></use>
+                </svg>
+                <h2 class="sv-title">ご回答ありがとうございました</h2>
+                <p class="slds-text-color_weak">いただいたご意見は、サービスの改善に役立てます。</p>
+            </div>
+        </template>
+        <template lwc:else>
+            <p class="slds-text-color_weak">受付番号 {survey.caseNumber}</p>
+            <h2 class="sv-title">「{survey.subject}」への対応はいかがでしたか？</h2>
+            <div class="sv-scores" role="group" aria-label="満足度">
+                <template for:each={scores} for:item="s">
+                    <button key={s.value} type="button" class={s.className} aria-pressed={s.pressed} data-value={s.value} onclick={pick}>
+                        <span class="sv-score__num">{s.value}</span>
+                        <span class="sv-score__label">{s.label}</span>
+                    </button>
+                </template>
+            </div>
+            <div class="slds-form-element slds-m-top_medium">
+                <label class="slds-form-element__label" for="comment">ご意見（任意）</label>
+                <textarea class="slds-textarea sv-comment" id="comment" rows="3" oninput={handleComment}></textarea>
+            </div>
+            <button class="slds-button slds-button_brand sv-submit" onclick={handleSubmit} disabled={submitDisabled} data-id="submit">回答する</button>
+        </template>
+    </template>
+</template>

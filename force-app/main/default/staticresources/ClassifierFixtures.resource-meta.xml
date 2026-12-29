@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cacheControl>Private</cacheControl>
+    <contentType>application/json</contentType>
+    <description>InquiryClassifierTest の学習データと正解付きのお問い合わせ（スタンドインのテストと共通）</description>
+</StaticResource>

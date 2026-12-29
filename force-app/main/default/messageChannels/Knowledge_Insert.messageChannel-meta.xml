@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>ナレッジ記事の回答を、同じケースの返信欄に差し込む</description>
+    <isExposed>false</isExposed>
+    <lightningMessageFields>
+        <description>差し込み先のケース</description>
+        <fieldName>recordId</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>記事のタイトル</description>
+        <fieldName>title</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>差し込む本文</description>
+        <fieldName>body</fieldName>
+    </lightningMessageFields>
+    <masterLabel>Knowledge Insert</masterLabel>
+</LightningMessageChannel>

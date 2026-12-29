@@ -1,0 +1,33 @@
+<template>
+    <div class="site">
+        <header class="site-head">
+            <a href="/s" class="site-brand">
+                <span class="site-brand__mark">S</span>
+                <span>
+                    <span class="site-brand__name">サンプル家電</span>
+                    <span class="site-brand__sub">お客様サポート</span>
+                </span>
+            </a>
+        </header>
+        <nav class="st-nav">
+            <a href="/s" class={homeClass}>お問い合わせ</a>
+            <a href="/s/status" class={statusClass}>受付状況</a>
+        </nav>
+        <main class="site-main">
+            <template lwc:if={isHome}>
+                <h1 class="site-title">お困りごとをお聞かせください</h1>
+                <p class="site-lead">入力の途中で、解決に役立つ記事をご案内します。</p>
+                <c-inquiry-form></c-inquiry-form>
+            </template>
+            <template lwc:if={isStatus}>
+                <h1 class="site-title">受付状況の確認</h1>
+                <c-inquiry-status></c-inquiry-status>
+            </template>
+            <template lwc:if={isSurvey}>
+                <h1 class="site-title">満足度アンケート</h1>
+                <c-satisfaction-survey></c-satisfaction-survey>
+            </template>
+        </main>
+        <footer class="site-foot">サンプル家電株式会社（架空の会社です）</footer>
+    </div>
+</template>

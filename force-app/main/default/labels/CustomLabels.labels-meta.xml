@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Madoguchi_Site_Url</fullName>
+        <categories>窓口</categories>
+        <language>ja</language>
+        <protected>false</protected>
+        <shortDescription>サポートサイトの URL（アンケートのリンクに使う）</shortDescription>
+        <value>https://madoguchi-support.example.my.site.com/s</value>
+    </labels>
+</CustomLabels>

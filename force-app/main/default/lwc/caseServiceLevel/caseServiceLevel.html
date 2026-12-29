@@ -1,0 +1,68 @@
+<template>
+    <article class="slds-card">
+        <div class="slds-card__header slds-grid">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__figure">
+                    <span class="slds-icon_container slds-icon-standard-entitlement">
+                        <svg class="slds-icon slds-icon_small" aria-hidden="true">
+                            <use xlink:href="/_slds/icons/standard-sprite/svg/symbols.svg#entitlement"></use>
+                        </svg>
+                    </span>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title">SLA</h2>
+                </div>
+                <template lwc:if={loaded}>
+                    <span class={statusClass} data-id="status">{statusLabel}</span>
+                </template>
+            </header>
+        </div>
+        <div class="slds-card__body slds-card__body_inner">
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+            <template lwc:if={loaded}>
+                <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_x-small">優先度 {priorityLabel} の目標時間</p>
+                <template for:each={milestones} for:item="m">
+                    <div key={m.key} class={m.rowClass} data-milestone={m.key}>
+                        <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                            <span class="sla-milestone__name">
+                                <svg class="slds-icon slds-icon_xx-small slds-icon-text-default slds-m-right_xx-small" aria-hidden="true">
+                                    <use xlink:href={m.icon}></use>
+                                </svg>
+                                {m.label}
+                            </span>
+                            <span class="sla-milestone__time">
+                                <span class="slds-text-body_small slds-m-right_xx-small">{m.state}</span>
+                                <span class="sla-countdown" data-id="countdown">{m.remaining}</span>
+                            </span>
+                        </div>
+                        <div class="sla-bar"><div class={m.barClass} style={m.barStyle}></div></div>
+                        <p class="slds-text-body_small slds-text-color_weak">期限 {m.target}</p>
+                    </div>
+                </template>
+                <template lwc:if={escalated}>
+                    <div class="sla-escalation" data-id="escalation">
+                        <p class="sla-escalation__title">エスカレーション {escalationText}</p>
+                        <p class="slds-text-body_small">{data.escalationReason}</p>
+                    </div>
+                </template>
+                <template lwc:if={showEscalate}>
+                    <div class="slds-form-element slds-m-top_small">
+                        <label class="slds-form-element__label" for="reason">理由</label>
+                        <div class="slds-form-element__control">
+                            <textarea id="reason" class="slds-textarea" rows="2" oninput={handleReason} data-id="reason"></textarea>
+                        </div>
+                    </div>
+                    <div class="slds-m-top_x-small">
+                        <button class="slds-button slds-button_neutral" onclick={toggleEscalate}>やめる</button>
+                        <button class="slds-button slds-button_destructive" onclick={confirmEscalate} disabled={busy} data-id="confirm-escalate">上長にエスカレーション</button>
+                    </div>
+                </template>
+                <template lwc:else>
+                    <button class="slds-button slds-button_neutral slds-m-top_small" onclick={toggleEscalate} data-id="escalate">エスカレーション…</button>
+                </template>
+            </template>
+        </div>
+    </article>
+</template>

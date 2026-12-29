@@ -1,0 +1,16 @@
+<template>
+    <div class="fl">
+        <template lwc:if={isEmpty}>
+            <p class="slds-text-color_weak slds-p-around_small">このサーバーの起動後、まだフローは実行されていません。</p>
+        </template>
+        <ul>
+            <template for:each={items} for:item="r">
+                <li key={r.key} class="fl-run">
+                    <p class="fl-run__title">{r.label}<span class="fl-run__api">{r.flow}</span></p>
+                    <p class="fl-run__record">{r.record}</p>
+                    <p class="fl-run__steps">{r.steps}</p>
+                </li>
+            </template>
+        </ul>
+    </div>
+</template>

@@ -1,0 +1,104 @@
+<template>
+    <article class="slds-card">
+        <div class="slds-card__header slds-grid">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__figure">
+                    <span class="slds-icon_container slds-icon-standard-topic">
+                        <svg class="slds-icon slds-icon_small" aria-hidden="true">
+                            <use xlink:href="/_slds/icons/standard-sprite/svg/symbols.svg#topic"></use>
+                        </svg>
+                    </span>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title">自動分類</h2>
+                </div>
+            </header>
+        </div>
+        <div class="slds-card__body slds-card__body_inner">
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+            <template lwc:if={loaded}>
+                <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-end">
+                    <div>
+                        <p class="cls-category" data-id="category">{categoryLabel}</p>
+                        <p class="slds-text-body_small slds-text-color_weak" data-id="state">{stateText}</p>
+                    </div>
+                    <div class="slds-text-align_right">
+                        <p class={confidenceClass} data-id="confidence">{confidenceText}</p>
+                        <p class="slds-text-body_small slds-text-color_weak">確信度</p>
+                    </div>
+                </div>
+
+                <ul class="cls-ranking slds-m-top_small">
+                    <template for:each={ranking} for:item="r">
+                        <li key={r.key} class="cls-ranking__row">
+                            <span class="cls-ranking__label">{r.label}</span>
+                            <span class="cls-bar"><span class={r.barClass} style={r.barStyle}></span></span>
+                            <span class="cls-ranking__pct">{r.percent}</span>
+                        </li>
+                    </template>
+                </ul>
+
+                <template lwc:if={hasKeywords}>
+                    <p class="cls-heading">ルールに一致した語</p>
+                    <div class="cls-chips" data-id="keywords">
+                        <template for:each={keywords} for:item="k">
+                            <span key={k} class="slds-badge cls-chip cls-chip_rule">{k}</span>
+                        </template>
+                    </div>
+                </template>
+                <template lwc:if={hasEvidence}>
+                    <p class="cls-heading">モデルが重視した語</p>
+                    <div class="cls-chips" data-id="evidence">
+                        <template for:each={evidence} for:item="k">
+                            <span key={k} class="slds-badge cls-chip">{k}</span>
+                        </template>
+                    </div>
+                </template>
+
+                <dl class="slds-list_horizontal slds-wrap cls-facts">
+                    <dt class="slds-item_label slds-text-color_weak">感情</dt>
+                    <dd class="slds-item_detail"><span class={sentimentClass} data-id="sentiment">{sentimentText}</span></dd>
+                    <dt class="slds-item_label slds-text-color_weak">担当者</dt>
+                    <dd class="slds-item_detail" data-id="owner">{ownerText}</dd>
+                    <dt class="slds-item_label slds-text-color_weak">推奨キュー</dt>
+                    <dd class="slds-item_detail" data-id="queue">{data.queueLabel}</dd>
+                    <dt class="slds-item_label slds-text-color_weak">再割り当て先</dt>
+                    <dd class="slds-item_detail" data-id="agent">{recommendedText}<span class="slds-text-body_small slds-text-color_weak cls-reason">{recommendation.reason}</span></dd>
+                </dl>
+
+                <div class="slds-form-element slds-m-top_small">
+                    <label class="slds-form-element__label" for="category">分類を確定・修正</label>
+                    <div class="slds-grid slds-gutters_xx-small">
+                        <div class="slds-col">
+                            <div class="slds-select_container">
+                                <select class="slds-select" id="category" onchange={handleSelect} data-id="select">
+                                    <template for:each={options} for:item="o">
+                                        <option key={o.value} value={o.value} selected={o.selected}>{o.label}</option>
+                                    </template>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-grow-none">
+                            <button class="slds-button slds-button_brand" onclick={handleApply} disabled={applyDisabled} data-id="apply">確定して再割り当て</button>
+                        </div>
+                    </div>
+                </div>
+
+                <template lwc:if={hasSimilar}>
+                    <p class="cls-heading slds-m-top_small">よく似た過去のケース</p>
+                    <ul class="cls-similar">
+                        <template for:each={similar} for:item="s">
+                            <li key={s.id}>
+                                <a href="#" data-id={s.id} onclick={openCase}>{s.caseNumber}</a>
+                                <span class="slds-truncate cls-similar__subject">{s.subject}</span>
+                                <span class="slds-text-color_weak slds-text-body_small">{s.categoryLabel}・{s.similarityText}</span>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+            </template>
+        </div>
+    </article>
+</template>

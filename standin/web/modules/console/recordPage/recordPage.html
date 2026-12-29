@@ -1,0 +1,98 @@
+<template>
+    <template lwc:if={error}><p class="slds-text-color_error slds-p-around_medium">{error}</p></template>
+    <template lwc:if={loaded}>
+        <div class="rp">
+            <section class="rp-highlights slds-page-header slds-page-header_record-home">
+                <div class="slds-media">
+                    <div class="slds-media__figure">
+                        <span class="slds-icon_container slds-icon-standard-case">
+                            <svg class="slds-icon slds-page-header__icon" aria-hidden="true">
+                                <use xlink:href="/_slds/icons/standard-sprite/svg/symbols.svg#case"></use>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="slds-media__body">
+                        <p class="db-kicker">ケース {view.caseNumber}</p>
+                        <h1 class="rp-title" data-id="subject">{view.title}</h1>
+                    </div>
+                </div>
+                <ul class="rp-hl">
+                    <template for:each={highlights} for:item="f">
+                        <li key={f.name} class="rp-hl__item">
+                            <p class="rp-hl__label">{f.label}</p>
+                            <p><span class={f.className} data-field={f.name}>{f.display}</span></p>
+                        </li>
+                    </template>
+                </ul>
+            </section>
+
+            <section class="rp-path slds-path">
+                <div class="slds-grid slds-path__track">
+                    <div class="slds-grid slds-path__scroller-container">
+                        <div class="slds-path__scroller">
+                            <div class="slds-path__scroller_inner">
+                                <ul class="slds-path__nav" role="listbox">
+                                    <template for:each={steps} for:item="s">
+                                        <li key={s.value} class={s.className} role="presentation">
+                                            <a class="slds-path__link" href="#" role="option" aria-selected={s.selected} data-value={s.value} onclick={selectStep}>
+                                                <span class="slds-path__stage">
+                                                    <svg class="slds-icon slds-icon_x-small" aria-hidden="true"><use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check"></use></svg>
+                                                </span>
+                                                <span class="slds-path__title">{s.label}</span>
+                                            </a>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slds-grid slds-path__action">
+                        <button class="slds-button slds-button_brand slds-path__mark-complete" onclick={applyStep} disabled={pathDisabled} data-id="path-apply">{pathButtonLabel}</button>
+                    </div>
+                </div>
+            </section>
+
+            <div class="rp-body">
+                <div class="rp-main">
+                    <template for:each={mainItems} for:item="c">
+                        <div key={c.key} class="rp-slot">
+                            <template lwc:if={c.isTimeline}><c-case-timeline record-id={view.id}></c-case-timeline></template>
+                            <template lwc:if={c.isDetails}>
+                                <article class="slds-card">
+                                    <div class="slds-card__header"><h2 class="slds-card__header-title">詳細</h2></div>
+                                    <div class="slds-card__body slds-card__body_inner">
+                                        <template for:each={sections} for:item="s">
+                                            <div key={s.key} class="rp-section">
+                                                <h3 class="rp-section__title">{s.label}</h3>
+                                                <dl class="rp-fields">
+                                                    <template for:each={s.fields} for:item="f">
+                                                        <div key={f.name} class="rp-field">
+                                                            <dt class="rp-field__label">{f.label}</dt>
+                                                            <dd class="rp-field__value">
+                                                                <template lwc:if={f.isLink}><span class="rp-link">{f.display}</span></template>
+                                                                <template lwc:else>{f.display}</template>
+                                                            </dd>
+                                                        </div>
+                                                    </template>
+                                                </dl>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </article>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+                <div class="rp-side">
+                    <template for:each={sideItems} for:item="c">
+                        <div key={c.key} class="rp-slot">
+                            <template lwc:if={c.isServiceLevel}><c-case-service-level record-id={view.id}></c-case-service-level></template>
+                            <template lwc:if={c.isClassification}><c-case-classification record-id={view.id}></c-case-classification></template>
+                            <template lwc:if={c.isKnowledge}><c-knowledge-suggestions record-id={view.id}></c-knowledge-suggestions></template>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

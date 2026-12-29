@@ -1,0 +1,38 @@
+<template>
+    <form class="st-lookup" onsubmit={handleSubmit}>
+        <div class="slds-grid slds-gutters_x-small">
+            <div class="slds-col slds-form-element">
+                <label class="slds-form-element__label" for="number">受付番号</label>
+                <input class="slds-input" id="number" data-field="caseNumber" value={caseNumber} oninput={handleInput} required />
+            </div>
+            <div class="slds-col slds-form-element">
+                <label class="slds-form-element__label" for="mail">メールアドレス</label>
+                <input class="slds-input" id="mail" type="email" data-field="email" value={email} oninput={handleInput} required />
+            </div>
+        </div>
+        <button class="slds-button slds-button_neutral st-refresh" type="submit" disabled={busy} data-id="lookup">最新の状況を見る</button>
+    </form>
+    <template lwc:if={error}>
+        <p class="slds-text-color_error" data-id="error">{error}</p>
+    </template>
+    <template lwc:if={data}>
+        <section class="st-case">
+            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                <p class="slds-text-color_weak">受付番号 {data.caseNumber}・{created}</p>
+                <span class={statusClass} data-id="status">{data.statusLabel}</span>
+            </div>
+            <h2 class="st-subject">{data.subject}</h2>
+            <template lwc:if={showSurvey}>
+                <a class="st-survey" href={surveyLink} data-id="survey-link">対応はいかがでしたか？ アンケートに答える</a>
+            </template>
+            <ul class="st-thread">
+                <template for:each={messages} for:item="m">
+                    <li key={m.key} class={m.className}>
+                        <p class="st-msg__meta">{m.from}・{m.at}</p>
+                        <p class="st-msg__body">{m.body}</p>
+                    </li>
+                </template>
+            </ul>
+        </section>
+    </template>
+</template>

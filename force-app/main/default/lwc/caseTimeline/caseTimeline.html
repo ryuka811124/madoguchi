@@ -1,0 +1,59 @@
+<template>
+    <article class="slds-card">
+        <div class="slds-card__body slds-card__body_inner tl-composer">
+            <div class="slds-tabs_default">
+                <ul class="slds-tabs_default__nav" role="tablist">
+                    <template for:each={modes} for:item="m">
+                        <li key={m.value} class={m.className} role="presentation">
+                            <a class="slds-tabs_default__link" href="#" role="tab" aria-selected={m.selected} data-mode={m.value} onclick={selectMode}>{m.label}</a>
+                        </li>
+                    </template>
+                </ul>
+            </div>
+            <div class="slds-form-element slds-m-top_small">
+                <div class="slds-form-element__control">
+                    <textarea class="slds-textarea tl-body" rows="5" placeholder={current.placeholder} lwc:ref="body" oninput={handleBody} data-id="body"></textarea>
+                </div>
+            </div>
+            <div class="slds-grid slds-grid_align-end slds-m-top_x-small">
+                <button class="slds-button slds-button_brand" onclick={handleSend} disabled={sendDisabled} data-id="send">{current.button}</button>
+            </div>
+        </div>
+        <div class="slds-card__body slds-card__body_inner">
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+            <template lwc:if={isEmpty}>
+                <p class="slds-text-color_weak">まだ活動はありません。</p>
+            </template>
+            <ul class="slds-timeline">
+                <template for:each={entries} for:item="e">
+                    <li key={e.id} class={e.rowClass}>
+                        <div class="slds-media">
+                            <div class="slds-media__figure">
+                                <span class={e.iconClass} title={e.kindLabel}>
+                                    <svg class="slds-icon slds-icon_small" aria-hidden="true">
+                                        <use xlink:href={e.icon}></use>
+                                    </svg>
+                                </span>
+                            </div>
+                            <div class="slds-media__body">
+                                <div class="slds-grid slds-grid_align-spread">
+                                    <p class="tl-title">
+                                        <template lwc:if={e.isChange}>{e.title}: {e.body}</template>
+                                        <template lwc:else>{e.title}</template>
+                                    </p>
+                                    <p class="slds-text-body_small slds-text-color_weak tl-when" title={e.whenFull}>{e.when}</p>
+                                </div>
+                                <p class="slds-text-body_small slds-text-color_weak">{e.kindLabel}・{e.actor}</p>
+                                <template lwc:if={e.showBody}>
+                                    <p class="tl-text">{e.body}</p>
+                                </template>
+                            </div>
+                        </div>
+                    </li>
+                </template>
+            </ul>
+        </div>
+    </article>
+</template>

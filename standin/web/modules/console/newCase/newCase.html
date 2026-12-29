@@ -1,0 +1,56 @@
+<template>
+    <div class="pg-pad">
+        <article class="slds-card nc">
+            <div class="slds-card__header"><h1 class="slds-card__header-title">新規ケース</h1></div>
+            <form class="slds-card__body slds-card__body_inner" onsubmit={save}>
+                <div class="nc-grid">
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="origin">受付チャネル</label>
+                        <div class="slds-select_container"><select class="slds-select" id="origin" data-field="Origin" onchange={handleInput}>
+                            <template for:each={origins} for:item="o"><option key={o.value} value={o.value} selected={o.selected}>{o.label}</option></template>
+                        </select></div>
+                    </div>
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="type">種類</label>
+                        <div class="slds-select_container"><select class="slds-select" id="type" data-field="Inquiry_Type__c" onchange={handleInput}>
+                            <template for:each={types} for:item="o"><option key={o.value} value={o.value} selected={o.selected}>{o.label}</option></template>
+                        </select></div>
+                    </div>
+                    <div class="slds-form-element nc-wide">
+                        <label class="slds-form-element__label" for="subject"><abbr class="slds-required" title="必須">*</abbr>件名</label>
+                        <input class="slds-input" id="subject" data-field="Subject" value={fields.Subject} oninput={handleInput} required />
+                    </div>
+                    <div class="slds-form-element nc-wide">
+                        <label class="slds-form-element__label" for="desc">説明</label>
+                        <textarea class="slds-textarea" id="desc" rows="4" data-field="Description" oninput={handleInput}></textarea>
+                    </div>
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="name">お名前</label>
+                        <input class="slds-input" id="name" data-field="SuppliedName" value={fields.SuppliedName} oninput={handleInput} />
+                    </div>
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="phone">電話</label>
+                        <input class="slds-input" id="phone" data-field="SuppliedPhone" value={fields.SuppliedPhone} oninput={handleInput} />
+                    </div>
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="email">メール</label>
+                        <input class="slds-input" id="email" type="email" data-field="SuppliedEmail" value={fields.SuppliedEmail} oninput={handleInput} />
+                    </div>
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="product">製品名</label>
+                        <input class="slds-input" id="product" data-field="Product_Name__c" value={fields.Product_Name__c} oninput={handleInput} />
+                    </div>
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label" for="order">注文番号</label>
+                        <input class="slds-input" id="order" data-field="Order_Number__c" value={fields.Order_Number__c} oninput={handleInput} />
+                    </div>
+                </div>
+                <template lwc:if={error}><p class="slds-text-color_error slds-m-top_small">{error}</p></template>
+                <div class="nc-actions">
+                    <button type="button" class="slds-button slds-button_neutral" onclick={cancel}>キャンセル</button>
+                    <button type="submit" class="slds-button slds-button_brand" disabled={busy}>保存</button>
+                </div>
+            </form>
+        </article>
+    </div>
+</template>

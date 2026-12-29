@@ -1,0 +1,47 @@
+{
+  "name": "madoguchi",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Madoguchi 窓口 — customer inquiry and complaint management on Salesforce Service Cloud, with a local stand-in org",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint force-app/main/default/lwc",
+    "test:lwc": "sfdx-lwc-jest",
+    "check:apex": "node scripts/check-apex.mjs",
+    "test": "vitest run",
+    "build:web": "rollup -c standin/web/rollup.config.js",
+    "org:seed": "tsx standin/server/seed.ts",
+    "org:start": "npm run build:web --silent && tsx standin/server/main.ts",
+    "e2e": "playwright test",
+    "typecheck": "tsc -p .",
+    "check": "npm run lint && npm run typecheck && npm run check:apex && npm run test:lwc && npm test"
+  },
+  "devDependencies": {
+    "@apexdevtools/apex-ls": "^6.0.2",
+    "@apexdevtools/apex-parser": "^5.3.0",
+    "@lwc/engine-dom": "^9.3.11",
+    "@lwc/eslint-plugin-lwc": "^3.5.0",
+    "@lwc/rollup-plugin": "^9.3.11",
+    "@lwc/synthetic-shadow": "^9.3.11",
+    "@playwright/test": "^1.66.1",
+    "@rollup/plugin-node-resolve": "^16.1.0",
+    "@salesforce-ux/design-system": "^2.264.3",
+    "@salesforce/eslint-config-lwc": "^4.1.2",
+    "@salesforce/eslint-plugin-lightning": "^2.0.0",
+    "@salesforce/sfdx-lwc-jest": "^8.0.2",
+    "@types/node": "^26.6.12",
+    "eslint": "^9.39.5",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-jest": "^29.18.15",
+    "fast-xml-parser": "^5.12.2",
+    "lwc": "^9.3.11",
+    "rollup": "^5.2.1",
+    "tsx": "^4.23.18",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  }
+}

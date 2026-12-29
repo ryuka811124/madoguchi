@@ -1,0 +1,80 @@
+<template>
+    <template lwc:if={result}>
+        <div class="iq-done" data-id="done">
+            <svg class="slds-icon slds-icon_large slds-icon-text-success" aria-hidden="true">
+                <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#success"></use>
+            </svg>
+            <h2 class="iq-done__title">お問い合わせを受け付けました</h2>
+            <p class="iq-done__label">受付番号</p>
+            <p class="iq-done__number" data-id="case-number">{result.caseNumber}</p>
+            <p class="slds-text-color_weak">担当者から {result.email} あてにご連絡します。</p>
+            <a class="slds-button slds-button_brand iq-done__link" href={statusUrl} data-id="status-link">受付状況を確認する</a>
+        </div>
+    </template>
+    <template lwc:else>
+        <form class="iq-form" onsubmit={handleSubmit}>
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="type">種類</label>
+                <div class="slds-select_container">
+                    <select class="slds-select" id="type" data-field="inquiryType" onchange={handleInput}>
+                        <template for:each={types} for:item="t">
+                            <option key={t.value} value={t.value} selected={t.selected}>{t.label}</option>
+                        </template>
+                    </select>
+                </div>
+            </div>
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="subject"><abbr class="slds-required" title="必須">*</abbr>件名</label>
+                <input class="slds-input" id="subject" data-field="subject" value={form.subject} oninput={handleInput} required />
+            </div>
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="description"><abbr class="slds-required" title="必須">*</abbr>内容</label>
+                <textarea class="slds-textarea" id="description" rows="4" data-field="description" oninput={handleInput} required></textarea>
+            </div>
+
+            <template lwc:if={hasArticles}>
+                <div class="iq-hints" data-id="hints">
+                    <p class="iq-hints__title">
+                        <svg class="slds-icon slds-icon_x-small slds-icon-text-default" aria-hidden="true">
+                            <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#light_bulb"></use>
+                        </svg>
+                        こちらの記事で解決するかもしれません
+                    </p>
+                    <ul>
+                        <template for:each={articleItems} for:item="a">
+                            <li key={a.id} class="iq-hint">
+                                <button type="button" class="iq-hint__toggle" data-id={a.id} onclick={toggleArticle}>{a.title}</button>
+                                <template lwc:if={a.open}>
+                                    <p class="iq-hint__answer">{a.answer}</p>
+                                </template>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+
+            <div class="slds-grid slds-gutters_x-small slds-wrap">
+                <div class="slds-col slds-size_1-of-2 slds-form-element">
+                    <label class="slds-form-element__label" for="product">製品名</label>
+                    <input class="slds-input" id="product" data-field="product" value={form.product} oninput={handleInput} />
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-form-element">
+                    <label class="slds-form-element__label" for="order">注文番号</label>
+                    <input class="slds-input" id="order" data-field="orderNumber" value={form.orderNumber} oninput={handleInput} />
+                </div>
+            </div>
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="name"><abbr class="slds-required" title="必須">*</abbr>お名前</label>
+                <input class="slds-input" id="name" data-field="name" value={form.name} oninput={handleInput} required autocomplete="name" />
+            </div>
+            <div class="slds-form-element">
+                <label class="slds-form-element__label" for="email"><abbr class="slds-required" title="必須">*</abbr>メールアドレス</label>
+                <input class="slds-input" id="email" type="email" data-field="email" value={form.email} oninput={handleInput} required autocomplete="email" />
+            </div>
+            <template lwc:if={error}>
+                <p class="slds-text-color_error slds-m-bottom_small" data-id="error">{error}</p>
+            </template>
+            <button class="slds-button slds-button_brand iq-submit" type="submit" disabled={busy} data-id="submit">送信する</button>
+        </form>
+    </template>
+</template>

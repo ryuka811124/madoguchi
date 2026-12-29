@@ -1,0 +1,65 @@
+.sla-badge {
+    font-size: 0.75rem;
+}
+.sla-badge_success {
+    background: #2e844a;
+    color: #fff;
+}
+.sla-badge_warning {
+    background: #fe9339;
+    color: #181818;
+}
+.sla-badge_error {
+    background: #ba0517;
+    color: #fff;
+}
+.sla-milestone {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+.sla-milestone__name {
+    font-weight: 700;
+}
+.sla-countdown {
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.sla-milestone_warning .sla-countdown {
+    color: #a96404;
+}
+.sla-milestone_error .sla-countdown {
+    color: #ba0517;
+}
+.sla-bar {
+    height: 6px;
+    border-radius: 3px;
+    background: #e5e5e5;
+    margin: 0.25rem 0;
+    overflow: hidden;
+}
+.sla-bar__value {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.8s linear;
+}
+.sla-bar__value_success {
+    background: #2e844a;
+}
+.sla-bar__value_warning {
+    background: #fe9339;
+}
+.sla-bar__value_error {
+    background: #ba0517;
+}
+.sla-escalation {
+    margin-top: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-left: 4px solid #ba0517;
+    background: #fef1ee;
+    border-radius: 0.25rem;
+}
+.sla-escalation__title {
+    font-weight: 700;
+    color: #8e030f;
+}

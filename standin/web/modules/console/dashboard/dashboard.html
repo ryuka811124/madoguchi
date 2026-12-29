@@ -1,0 +1,87 @@
+<template>
+    <section class="db">
+        <template lwc:if={loaded}>
+            <header class="db-head">
+                <div>
+                    <p class="db-kicker">ダッシュボード</p>
+                    <h2 class="db-title">{data.title}</h2>
+                </div>
+                <div class="db-meta">
+                    <span class="slds-text-body_small slds-text-color_weak" data-id="refreshed">{refreshedAt} 時点</span>
+                    <button class="slds-button slds-button_neutral" onclick={handleRefresh} disabled={busy} data-id="refresh">更新</button>
+                </div>
+            </header>
+            <div class="db-grid" style={gridStyle}>
+                <template for:each={components} for:item="c">
+                    <div key={c.key} class="db-card" style={c.style}>
+                        <p class="db-card__title">{c.title}</p>
+                        <template lwc:if={c.isMetric}>
+                            <p class="db-metric" data-id="metric">{c.value}</p>
+                        </template>
+                        <template lwc:if={c.horizontal}>
+                            <ul class="db-hbar" role="img" aria-label={c.title}>
+                                <template for:each={c.rows} for:item="b">
+                                    <li key={b.key} title={b.tip}>
+                                        <span class="db-hbar__label">{b.label}</span>
+                                        <span class="db-hbar__track"><span class="db-hbar__value" style={b.barStyle}></span></span>
+                                        <span class="db-hbar__count">{b.count}</span>
+                                    </li>
+                                </template>
+                            </ul>
+                        </template>
+                        <template lwc:if={c.vertical}>
+                            <svg class="db-bar" viewBox={c.viewBox} role="img" aria-label={c.title}>
+                                <line x1="0" x2="300" y1={c.baseY} y2={c.baseY} class="db-axis"></line>
+                                <template for:each={c.bars} for:item="b">
+                                    <g key={b.key}>
+                                        <title>{b.tip}</title>
+                                        <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="4" fill={b.fill}></rect>
+                                        <text x={b.labelX} y={b.valueY} class="db-value" text-anchor="middle">{b.count}</text>
+                                        <text x={b.labelX} y={c.axisLabelY} class="db-label" text-anchor="middle">{b.label}</text>
+                                    </g>
+                                </template>
+                            </svg>
+                            <template lwc:if={c.empty}><p class="db-empty">該当するケースはありません</p></template>
+                        </template>
+                        <template lwc:if={c.isDonut}>
+                            <div class="db-donut">
+                                <svg viewBox="0 0 140 140" class="db-donut__svg" role="img" aria-label={c.title}>
+                                    <circle cx="70" cy="70" r="54" class="db-donut__track"></circle>
+                                    <template for:each={c.slices} for:item="s">
+                                        <circle key={s.key} cx="70" cy="70" r="54" fill="none" stroke={s.color} stroke-width="18" stroke-dasharray={s.dash} stroke-dashoffset={s.offset} transform="rotate(-90 70 70)">
+                                            <title>{s.tip}</title>
+                                        </circle>
+                                    </template>
+                                    <text x="70" y="68" text-anchor="middle" class="db-donut__total">{c.total}</text>
+                                    <text x="70" y="86" text-anchor="middle" class="db-label">件</text>
+                                </svg>
+                                <ul class="db-legend">
+                                    <template for:each={c.slices} for:item="s">
+                                        <li key={s.key}><span class="db-swatch" style={s.swatch}></span><span class="db-legend__label">{s.label}</span><span class="db-legend__count">{s.count}</span></li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </template>
+                        <template lwc:if={c.isGauge}>
+                            <svg class="db-gauge" viewBox="0 0 200 122" role="img" aria-label={c.title}>
+                                <template for:each={c.bands} for:item="b">
+                                    <path key={b.key} d={b.d} stroke={b.color} stroke-width="18" fill="none"></path>
+                                </template>
+                                <template lwc:if={c.hasValue}>
+                                    <path d={c.needle} class="db-needle"></path>
+                                    <circle cx="100" cy="100" r="5" class="db-hub"></circle>
+                                </template>
+                                <text x="26" y="118" text-anchor="middle" class="db-label">{c.min}</text>
+                                <text x="174" y="118" text-anchor="middle" class="db-label">{c.max}</text>
+                            </svg>
+                            <p class="db-gauge__value" data-id="gauge-value">{c.value}</p>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </template>
+        <template lwc:if={error}>
+            <p class="slds-text-color_error">{error}</p>
+        </template>
+    </section>
+</template>

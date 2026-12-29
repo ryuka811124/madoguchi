@@ -1,0 +1,50 @@
+<template>
+    <div class="pg-pad">
+        <div class="lv-head">
+            <span class="slds-icon_container slds-icon-standard-case">
+                <svg class="slds-icon slds-icon_small" aria-hidden="true">
+                    <use xlink:href="/_slds/icons/standard-sprite/svg/symbols.svg#case"></use>
+                </svg>
+            </span>
+            <div class="lv-head__title">
+                <p class="db-kicker">ケース</p>
+                <div class="slds-select_container lv-select">
+                    <select class="slds-select" onchange={changeView} data-id="view">
+                        <template for:each={options} for:item="o">
+                            <option key={o.name} value={o.name} selected={o.selected}>{o.label}</option>
+                        </template>
+                    </select>
+                </div>
+            </div>
+            <div class="lv-head__actions">
+                <template lwc:if={loaded}><span class="slds-text-body_small slds-text-color_weak">{data.total} 件</span></template>
+                <button class="slds-button slds-button_neutral" onclick={refresh}>更新</button>
+                <a class="slds-button slds-button_brand" href="/lightning/o/Case/new">新規</a>
+            </div>
+        </div>
+        <template lwc:if={error}><p class="slds-text-color_error">{error}</p></template>
+        <template lwc:if={loaded}>
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped lv-table" data-id="list">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <template for:each={data.columns} for:item="c">
+                            <th key={c.field} scope="col">{c.label}</th>
+                        </template>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={rows} for:item="r">
+                        <tr key={r.id}>
+                            <template for:each={r.cells} for:item="c">
+                                <td key={c.key}>
+                                    <template lwc:if={c.isLink}><a href={c.href}>{c.display}</a></template>
+                                    <template lwc:else><span class={c.className}>{c.display}</span></template>
+                                </td>
+                            </template>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </template>
+    </div>
+</template>

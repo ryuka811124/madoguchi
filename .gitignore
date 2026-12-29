@@ -1,0 +1,8 @@
+node_modules/
+var/
+test-results/
+playwright-report/
+standin/web/dist/
+.sf/
+.sfdx/
+.localdevserver/

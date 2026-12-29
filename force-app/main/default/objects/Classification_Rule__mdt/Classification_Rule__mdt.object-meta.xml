@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>InquiryClassifier が学習モデルに加点するキーワード。Signal が Sentiment / Urgent のものは感情・緊急度に使う</description>
+    <label>分類キーワード規則</label>
+    <pluralLabel>分類キーワード規則</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

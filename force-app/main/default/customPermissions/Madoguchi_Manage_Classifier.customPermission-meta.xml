@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>分類モデルの再学習と分類ルールの管理</description>
+    <isLicensed>false</isLicensed>
+    <label>窓口: 分類モデルの管理</label>
+</CustomPermission>

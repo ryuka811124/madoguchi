@@ -1,0 +1,36 @@
+<template>
+    <div class="hm">
+        <div class="hm-main">
+            <console-dashboard name={dashboard}></console-dashboard>
+        </div>
+        <aside class="hm-side">
+            <article class="slds-card hm-card">
+                <div class="slds-card__header">
+                    <h2 class="slds-card__header-title">自分の状態</h2>
+                </div>
+                <console-omni></console-omni>
+            </article>
+            <article class="slds-card hm-card">
+                <div class="slds-card__header slds-grid">
+                    <h2 class="slds-card__header-title slds-col">未完了のすべてのケース（{total}）</h2>
+                    <a href="/lightning/o/Case/list?filterName=All_Open_Cases" class="slds-text-body_small">すべて表示</a>
+                </div>
+                <ul class="hm-list" data-id="open-cases">
+                    <template for:each={rows} for:item="r">
+                        <li key={r.id} class="hm-row">
+                            <a href={r.href} class="hm-row__link">
+                                <span class="hm-row__top">
+                                    <span class="hm-row__number">{r.number}</span>
+                                    <span class={r.priorityClass}>{r.priority}</span>
+                                    <span class={r.slaClass}>{r.sla}</span>
+                                </span>
+                                <span class="hm-row__subject">{r.subject}</span>
+                                <span class="hm-row__owner">{r.owner}</span>
+                            </a>
+                        </li>
+                    </template>
+                </ul>
+            </article>
+        </aside>
+    </div>
+</template>

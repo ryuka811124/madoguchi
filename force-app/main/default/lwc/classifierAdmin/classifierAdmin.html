@@ -1,0 +1,107 @@
+<template>
+    <template lwc:if={error}>
+        <p class="slds-text-color_error">{error}</p>
+    </template>
+    <template lwc:if={loaded}>
+        <div class="ca-grid">
+            <article class="slds-card ca-model">
+                <div class="slds-card__header">
+                    <h2 class="slds-card__header-title">使用中の分類モデル</h2>
+                </div>
+                <div class="slds-card__body slds-card__body_inner">
+                    <p class="ca-model__name" data-id="active-name">{active.name}</p>
+                    <div class="ca-stats">
+                        <div>
+                            <p class="ca-stat__value" data-id="trained">{active.trainedCases}</p>
+                            <p class="ca-stat__label">学習したケース</p>
+                        </div>
+                        <div>
+                            <p class="ca-stat__value" data-id="accuracy">{activeAccuracy}</p>
+                            <p class="ca-stat__label">正解率（検証用 2 割）</p>
+                        </div>
+                        <div>
+                            <p class="ca-stat__value" data-id="backlog">{setup.newTrainingCases}</p>
+                            <p class="ca-stat__label">学習後に完了したケース</p>
+                        </div>
+                        <div>
+                            <p class="ca-stat__value" data-id="corrections">{setup.corrections}</p>
+                            <p class="ca-stat__label">担当者による修正（30 日）</p>
+                        </div>
+                    </div>
+                    <p class="slds-text-body_small slds-text-color_weak slds-m-top_small">
+                        毎晩 2:00 に ClassifierTrainingBatch が完了ケースから学習し直します。AI 分類: {aiText}
+                    </p>
+                    <button class="slds-button slds-button_brand slds-m-top_small" onclick={handleRetrain} disabled={retrainDisabled} data-id="retrain">{retrainLabel}</button>
+                </div>
+            </article>
+
+            <article class="slds-card">
+                <div class="slds-card__header">
+                    <h2 class="slds-card__header-title">モデルの履歴</h2>
+                </div>
+                <table class="slds-table slds-table_cell-buffer slds-table_bordered ca-table">
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th scope="col">モデル</th>
+                            <th scope="col">学習件数</th>
+                            <th scope="col">正解率</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={models} for:item="m">
+                            <tr key={m.id} class={m.rowClass}>
+                                <td>{m.name}</td>
+                                <td>{m.trainedCases}</td>
+                                <td>{m.accuracyText}</td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </article>
+        </div>
+
+        <article class="slds-card slds-m-top_small">
+            <div class="slds-card__header">
+                <h2 class="slds-card__header-title">分類ごとの振り分け（Category_Route__mdt）</h2>
+            </div>
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered ca-table">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <th scope="col">分類</th>
+                        <th scope="col">キュー</th>
+                        <th scope="col">必要なスキル</th>
+                        <th scope="col">自動割り当ての確信度</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={routes} for:item="r">
+                        <tr key={r.category}>
+                            <td>{r.categoryLabel}</td>
+                            <td>{r.queueLabel}</td>
+                            <td>{r.skill}</td>
+                            <td>{r.thresholdText} 以上</td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </article>
+
+        <article class="slds-card slds-m-top_small">
+            <div class="slds-card__header">
+                <h2 class="slds-card__header-title">キーワードルール（Classification_Rule__mdt）</h2>
+            </div>
+            <div class="slds-card__body slds-card__body_inner">
+                <template for:each={ruleGroups} for:item="g">
+                    <div key={g.value} class="ca-rules">
+                        <p class="ca-rules__title">{g.label}</p>
+                        <div class="ca-chips">
+                            <template for:each={g.rules} for:item="r">
+                                <span key={r.name} class="slds-badge ca-chip">{r.text}<span class="ca-chip__weight">{r.weightText}</span></span>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </article>
+    </template>
+</template>

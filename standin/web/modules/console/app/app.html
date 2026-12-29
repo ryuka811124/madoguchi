@@ -1,0 +1,233 @@
+<template>
+    <div class="cs-shell">
+        <header class="gh">
+            <a class="gh-brand" href="/lightning/page/home">
+                <img src="/assets/favicon.svg" alt="" class="gh-logo" />
+                <span class="gh-name">窓口</span>
+            </a>
+            <div class="gh-search">
+                <div class="slds-form-element">
+                    <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left">
+                        <svg class="slds-icon slds-input__icon slds-input__icon_left slds-icon-text-default" aria-hidden="true">
+                            <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#search"></use>
+                        </svg>
+                        <input type="search" class="slds-input" placeholder="ケース番号・件名・お客様名・記事を検索" value={searchText} oninput={handleSearch} data-id="search" />
+                    </div>
+                </div>
+                <template lwc:if={hasSearchResults}>
+                    <div class="gh-results slds-dropdown">
+                        <template lwc:if={searchEmpty}>
+                            <p class="gh-results__empty">見つかりませんでした</p>
+                        </template>
+                        <template for:each={searchCases} for:item="c">
+                            <a key={c.id} class="gh-result" href={c.href}>
+                                <span class="gh-result__title">{c.caseNumber} {c.subject}</span>
+                                <span class="gh-result__meta">ケース・{c.status}・{c.owner}</span>
+                            </a>
+                        </template>
+                        <template for:each={searchArticles} for:item="a">
+                            <a key={a.id} class="gh-result" href={a.href}>
+                                <span class="gh-result__title">{a.title}</span>
+                                <span class="gh-result__meta">ナレッジ</span>
+                            </a>
+                        </template>
+                    </div>
+                </template>
+            </div>
+            <div class="gh-actions">
+                <button class="slds-button slds-button_icon gh-icon" title="通知" onclick={toggleNotifications} data-id="bell">
+                    <svg class="slds-button__icon slds-button__icon_large" aria-hidden="true">
+                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#notification"></use>
+                    </svg>
+                    <template lwc:if={hasUnread}>
+                        <span class="gh-badge" data-id="unread">{unread}</span>
+                    </template>
+                </button>
+                <button class="gh-avatar" onclick={toggleUser} title={userName}>{userInitial}</button>
+                <template lwc:if={notificationsOpen}>
+                    <div class="nt-panel slds-dropdown" data-id="notifications">
+                        <div class="nt-head">
+                            <span class="nt-title">通知</span>
+                            <button class="slds-button" onclick={markAllRead}>すべて既読にする</button>
+                        </div>
+                        <template lwc:if={hasNotifications}>
+                            <ul>
+                                <template for:each={notificationItems} for:item="n">
+                                    <li key={n.id}>
+                                        <button class={n.className} data-id={n.id} onclick={openNotification}>
+                                            <span class="nt-item__title">{n.title}</span>
+                                            <span class="nt-item__body">{n.body}</span>
+                                        </button>
+                                    </li>
+                                </template>
+                            </ul>
+                        </template>
+                        <template lwc:else>
+                            <p class="nt-empty">通知はありません</p>
+                        </template>
+                    </div>
+                </template>
+                <template lwc:if={userOpen}>
+                    <div class="us-panel slds-dropdown">
+                        <p class="us-name">{userName}</p>
+                        <p class="us-title">{userTitle}</p>
+                        <a class="slds-button slds-button_neutral us-logout" href="/logout">ログアウト</a>
+                    </div>
+                </template>
+            </div>
+        </header>
+
+        <nav class="ws-bar">
+            <div class="ws-app">
+                <span class="ws-app__name">サービスコンソール</span>
+                <div class={navMenuClass}>
+                    <button class="slds-button slds-button_icon ws-nav" onclick={toggleNav} title="ナビゲーションメニュー" data-id="nav">
+                        <svg class="slds-button__icon" aria-hidden="true">
+                            <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#chevrondown"></use>
+                        </svg>
+                    </button>
+                    <template lwc:if={navOpen}>
+                        <div class="slds-dropdown slds-dropdown_left ws-menu">
+                            <ul class="slds-dropdown__list">
+                                <template for:each={navItems} for:item="n">
+                                    <li key={n.key} class={n.className}>
+                                        <a href={n.href} data-nav={n.key}>
+                                            <span class={n.iconClass}>
+                                                <svg class="slds-icon slds-icon_x-small" aria-hidden="true">
+                                                    <use xlink:href={n.icon}></use>
+                                                </svg>
+                                            </span>
+                                            <span class="ws-menu__label">{n.label}</span>
+                                        </a>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+                    </template>
+                </div>
+            </div>
+            <div class="ws-tabs">
+                <a class={navTab.className} href={navTab.href} data-id="nav-tab">
+                    <span class={navTab.iconClass}>
+                        <svg class="slds-icon slds-icon_x-small" aria-hidden="true">
+                            <use xlink:href={navTab.icon}></use>
+                        </svg>
+                    </span>
+                    <span class="ws-tab__label">{navTab.label}</span>
+                </a>
+                <template for:each={tabs} for:item="t">
+                    <a key={t.id} class={t.className} href={t.href} data-tab={t.id} title={t.hint}>
+                        <span class="slds-icon_container slds-icon-standard-case">
+                            <svg class="slds-icon slds-icon_x-small" aria-hidden="true">
+                                <use xlink:href="/_slds/icons/standard-sprite/svg/symbols.svg#case"></use>
+                            </svg>
+                        </span>
+                        <span class="ws-tab__label">{t.label}</span>
+                        <button class="slds-button slds-button_icon ws-tab__close" title={t.closeLabel} data-id={t.id} onclick={closeTab}>
+                            <svg class="slds-button__icon" aria-hidden="true">
+                                <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#close"></use>
+                            </svg>
+                        </button>
+                    </a>
+                </template>
+            </div>
+        </nav>
+
+        <main class="cs-main">
+            <template lwc:if={loaded}>
+                <template lwc:if={isHome}>
+                    <console-home dashboard={homeDashboard}></console-home>
+                </template>
+                <template lwc:elseif={isList}>
+                    <console-list-view filter-name={listFilter}></console-list-view>
+                </template>
+                <template lwc:elseif={isRecord}>
+                    <console-record-page record-id={recordId}></console-record-page>
+                </template>
+                <template lwc:elseif={isNewCase}>
+                    <console-new-case></console-new-case>
+                </template>
+                <template lwc:elseif={isKnowledge}>
+                    <console-knowledge></console-knowledge>
+                </template>
+                <template lwc:elseif={isArticle}>
+                    <console-knowledge article-id={recordId}></console-knowledge>
+                </template>
+                <template lwc:elseif={isDashboard}>
+                    <div class="pg-pad">
+                        <console-dashboard name={dashboardName} standalone></console-dashboard>
+                    </div>
+                </template>
+                <template lwc:elseif={isClassifier}>
+                    <div class="pg-pad">
+                        <div class="pg-header">
+                            <span class="slds-icon_container slds-icon-standard-topic">
+                                <svg class="slds-icon slds-icon_small" aria-hidden="true">
+                                    <use xlink:href="/_slds/icons/standard-sprite/svg/symbols.svg#topic"></use>
+                                </svg>
+                            </span>
+                            <h1 class="pg-title">分類モデル</h1>
+                        </div>
+                        <c-classifier-admin></c-classifier-admin>
+                    </div>
+                </template>
+            </template>
+        </main>
+
+        <div class="tst-container" aria-live="polite">
+            <template for:each={toasts} for:item="t">
+                <div key={t.id} class={t.className} role="status">
+                    <span class="slds-icon_container slds-m-right_small">
+                        <svg class="slds-icon slds-icon_small" aria-hidden="true">
+                            <use xlink:href={t.icon}></use>
+                        </svg>
+                    </span>
+                    <div class="slds-notify__content tst-content" data-id={t.id} onclick={openToastTarget}>
+                        <h2 class="slds-text-heading_small">{t.title}</h2>
+                        <p>{t.message}</p>
+                    </div>
+                    <button class="slds-button slds-button_icon slds-button_icon-inverse slds-notify__close" title="閉じる" data-id={t.id} onclick={closeToast}>
+                        <svg class="slds-button__icon slds-button__icon_large" aria-hidden="true">
+                            <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#close"></use>
+                        </svg>
+                    </button>
+                </div>
+            </template>
+        </div>
+
+        <template lwc:if={omniOpen}>
+            <section class="ub-panel" data-id="omni-panel">
+                <header class="ub-panel__head">
+                    <span>Omni-Channel</span>
+                    <button class="slds-button slds-button_icon" title="最小化" onclick={closeUtility}>
+                        <svg class="slds-button__icon" aria-hidden="true"><use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#minimize_window"></use></svg>
+                    </button>
+                </header>
+                <console-omni compact></console-omni>
+            </section>
+        </template>
+        <template lwc:if={flowsOpen}>
+            <section class="ub-panel ub-panel_flows" data-id="flow-panel">
+                <header class="ub-panel__head">
+                    <span>フローの実行履歴</span>
+                    <button class="slds-button slds-button_icon" title="最小化" onclick={closeUtility}>
+                        <svg class="slds-button__icon" aria-hidden="true"><use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#minimize_window"></use></svg>
+                    </button>
+                </header>
+                <console-flow-log></console-flow-log>
+            </section>
+        </template>
+        <footer class="ub">
+            <button class={omniClass} data-key="omni" onclick={toggleUtility} data-id="omni">
+                <span class={presenceDot}></span>
+                <span>Omni-Channel（{presenceLabel}）</span>
+            </button>
+            <button class={flowsClass} data-key="flows" onclick={toggleUtility} data-id="flows">
+                <svg class="slds-icon slds-icon_xx-small slds-icon-text-default" aria-hidden="true">
+                    <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#flow"></use>
+                </svg>
+                <span>フローの実行履歴</span>
+            </button>
+        </footer>
+    </div>
+</template>

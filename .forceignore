@@ -1,0 +1,5 @@
+# Not deployed to the org
+**/__tests__/**
+**/jsconfig.json
+**/.eslintrc.json
+package.xml

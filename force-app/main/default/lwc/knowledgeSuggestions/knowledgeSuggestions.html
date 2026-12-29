@@ -1,0 +1,48 @@
+<template>
+    <article class="slds-card">
+        <div class="slds-card__header slds-grid">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__figure">
+                    <span class="slds-icon_container slds-icon-standard-knowledge">
+                        <svg class="slds-icon slds-icon_small" aria-hidden="true">
+                            <use xlink:href="/_slds/icons/standard-sprite/svg/symbols.svg#knowledge"></use>
+                        </svg>
+                    </span>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title">おすすめのナレッジ</h2>
+                </div>
+            </header>
+        </div>
+        <div class="slds-card__body slds-card__body_inner">
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+            <template lwc:if={isEmpty}>
+                <p class="slds-text-color_weak">一致する記事はありません。</p>
+            </template>
+            <ul>
+                <template for:each={items} for:item="a">
+                    <li key={a.id} class="kn-item" data-article={a.urlName}>
+                        <p class="kn-title">{a.title}</p>
+                        <p class="slds-text-body_small slds-text-color_weak">{a.scoreText}</p>
+                        <p class="slds-text-body_small kn-summary">{a.summary}</p>
+                        <template lwc:if={a.open}>
+                            <p class="kn-answer">{a.answer}</p>
+                        </template>
+                        <div class="kn-actions">
+                            <button class="slds-button slds-button_brand" data-id={a.id} onclick={insert}>返信に挿入</button>
+                            <template lwc:if={a.attached}>
+                                <span class="slds-badge kn-attached">添付済み</span>
+                            </template>
+                            <template lwc:else>
+                                <button class="slds-button slds-button_neutral" data-id={a.id} onclick={attach}>ケースに添付</button>
+                            </template>
+                            <button class="slds-button kn-toggle" data-id={a.id} onclick={toggle}>{a.toggleLabel}</button>
+                        </div>
+                    </li>
+                </template>
+            </ul>
+        </div>
+    </article>
+</template>

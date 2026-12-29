@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomNotificationType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customNotifTypeName>Low_Satisfaction</customNotifTypeName>
+    <description>満足度 2 以下の回答</description>
+    <desktop>true</desktop>
+    <masterLabel>低い満足度</masterLabel>
+    <mobile>true</mobile>
+</CustomNotificationType>
